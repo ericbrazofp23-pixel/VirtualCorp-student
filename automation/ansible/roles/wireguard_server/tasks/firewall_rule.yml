@@ -1,0 +1,13 @@
+---
+- name: Comprobar si existe la regla de firewall
+  community.routeros.command:
+    commands:
+      - "/ip firewall filter print count-only where comment={{ wg_rule.comment }}"
+  register: wg_firewall_check
+  changed_when: false
+
+- name: Crear la regla de firewall si no existe
+  community.routeros.command:
+    commands:
+      - "{{ wg_rule.command }}"
+  when: (wg_firewall_check.stdout[0].splitlines()[-1] | trim | int) == 0

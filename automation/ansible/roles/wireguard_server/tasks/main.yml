@@ -1,0 +1,76 @@
+---
+- name: Comprobar si existe la interfaz WireGuard
+  community.routeros.command:
+    commands:
+      - "/interface wireguard print count-only where name={{ wg_interface }}"
+  register: wg_interface_check
+  changed_when: false
+
+- name: Crear la interfaz WireGuard si no existe
+  community.routeros.command:
+    commands:
+      - "/interface wireguard add name={{ wg_interface }} listen-port={{ wg_port }}"
+  when: (wg_interface_check.stdout[0].splitlines()[-1] | trim | int) == 0
+
+- name: Comprobar si existe la direccion del servidor
+  community.routeros.command:
+    commands:
+      - "/ip address print detail where interface={{ wg_interface }}"
+  register: wg_address_check
+  changed_when: false
+
+- name: Asignar la direccion IP al servidor WireGuard
+  community.routeros.command:
+    commands:
+      - "/ip address add address={{ wg_server_address }} interface={{ wg_interface }}"
+  when: ("address=" ~ wg_server_address) not in wg_address_check.stdout[0]
+
+- name: Comprobar si existe el cliente WireGuard
+  community.routeros.command:
+    commands:
+      - "/interface wireguard peers print count-only where comment=vcorp-client"
+  register: wg_peer_check
+  changed_when: false
+  no_log: true
+
+- name: Registrar cliente WireGuard si no existe
+  community.routeros.command:
+    commands:
+      - >-
+        /interface wireguard peers add
+        interface={{ wg_interface }}
+        public-key="{{ lookup('ansible.builtin.file', playbook_dir ~ '/../../../artifacts/vpn/client.pub') | trim }}"
+        allowed-address={{ wg_client_address }}
+        comment=vcorp-client
+  when: (wg_peer_check.stdout[0].splitlines()[-1] | trim | int) == 0
+  no_log: true
+
+- name: Configurar las reglas de seguridad de WireGuard
+  ansible.builtin.include_tasks: firewall_rule.yml
+  loop:
+    - comment: vcorp-wg-udp
+      command: >-
+        /ip firewall filter add chain=input action=accept
+        in-interface=ether1 protocol=udp dst-port={{ wg_port }}
+        comment=vcorp-wg-udp
+    - comment: vcorp-wg-icmp
+      command: >-
+        /ip firewall filter add chain=input action=accept
+        in-interface={{ wg_interface }} src-address={{ wg_client_address }}
+        protocol=icmp comment=vcorp-wg-icmp
+    - comment: vcorp-wg-input-deny
+      command: >-
+        /ip firewall filter add chain=input action=drop
+        in-interface={{ wg_interface }} comment=vcorp-wg-input-deny
+    - comment: vcorp-wg-dmz-allow
+      command: >-
+        /ip firewall filter add chain=forward action=accept
+        in-interface={{ wg_interface }} src-address={{ wg_client_address }}
+        dst-address=10.5.0.192/27 comment=vcorp-wg-dmz-allow
+    - comment: vcorp-wg-other-deny
+      command: >-
+        /ip firewall filter add chain=forward action=drop
+        in-interface={{ wg_interface }} comment=vcorp-wg-other-deny
+  loop_control:
+    loop_var: wg_rule
+    label: "{{ wg_rule.comment }}"

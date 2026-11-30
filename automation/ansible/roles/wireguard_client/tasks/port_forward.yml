@@ -1,0 +1,20 @@
+---
+- name: Consultar los puertos de MikroTik0
+  ansible.builtin.command:
+    argv:
+      - VBoxManage
+      - showvminfo
+      - mikrotik0
+      - --machinereadable
+  register: wg_vbox_info
+  changed_when: false
+
+- name: Crear el reenvio UDP de WireGuard si no existe
+  ansible.builtin.command:
+    argv:
+      - VBoxManage
+      - controlvm
+      - mikrotik0
+      - natpf1
+      - "wireguard,udp,127.0.0.1,{{ wg_port }},,{{ wg_port }}"
+  when: '"wireguard,udp,127.0.0.1," not in wg_vbox_info.stdout'

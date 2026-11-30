@@ -1,0 +1,18 @@
+---
+- name: Preparar cliente WireGuard
+  hosts: localhost
+  gather_facts: false
+  vars_files:
+    - ../group_vars/all/wireguard.yml
+  roles:
+    - wireguard_client
+
+- name: Configurar WireGuard en MikroTik0
+  hosts: mikrotik0
+  gather_facts: false
+
+  vars_files:
+    - ../group_vars/all/wireguard.yml
+
+  roles:
+    - wireguard_server

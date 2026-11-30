@@ -1,0 +1,13 @@
+---
+wg_interface: wg-vcorp
+wg_port: 51820
+
+wg_network: 10.5.10.0/24
+wg_server_address: 10.5.10.1/24
+wg_client_address: 10.5.10.2/32
+
+wg_allowed_networks:
+  - 10.5.10.0/24
+  - 10.5.0.192/27
+
+wg_endpoint: 127.0.0.1
