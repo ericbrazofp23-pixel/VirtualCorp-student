@@ -1,0 +1,21 @@
+---
+- name: Instalar Kea DHCP
+  ansible.builtin.apt:
+    name: kea-dhcp4-server
+    state: present
+
+- name: Configurar las siete redes DHCP
+  ansible.builtin.template:
+    src: kea-dhcp4.conf.j2
+    dest: /etc/kea/kea-dhcp4.conf
+    owner: root
+    group: root
+    mode: '0644'
+    validate: '/usr/sbin/kea-dhcp4 -t %s'
+  notify: Reiniciar Kea
+
+- name: Habilitar Kea
+  ansible.builtin.systemd:
+    name: kea-dhcp4-server
+    enabled: true
+    state: started

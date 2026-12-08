@@ -1,0 +1,23 @@
+all:
+  children:
+    routeros:
+      hosts:
+        mikrotik0:
+          ansible_host: 127.0.0.1
+          ansible_port: 2200
+        mikrotik1:
+          ansible_host: 127.0.0.1
+          ansible_port: 2201
+        mikrotik2:
+          ansible_host: 127.0.0.1
+          ansible_port: 2202
+        mikrotik3:
+          ansible_host: 127.0.0.1
+          ansible_port: 2203
+      vars:
+        ansible_user: sysadmin
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: community.routeros.routeros
+        ansible_ssh_private_key_file: ~/.ssh/vcorp_sysadmin
+        ansible_command_timeout: 15
+        ansible_connect_timeout: 8

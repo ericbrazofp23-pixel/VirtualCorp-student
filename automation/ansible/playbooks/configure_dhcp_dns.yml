@@ -1,0 +1,17 @@
+---
+- name: Configurar DHCP centralizado
+  hosts: dhcp_servers
+  become: true
+  vars_files:
+    - ../group_vars/dhcp_networks.yml
+    - ../group_vars/dhcp_reservations.yml
+  roles:
+    - kea_dhcp
+
+- name: Configurar DHCP relay
+  hosts: routeros
+  gather_facts: false
+  vars_files:
+    - ../group_vars/dhcp_relays.yml
+  roles:
+    - dhcp_relay

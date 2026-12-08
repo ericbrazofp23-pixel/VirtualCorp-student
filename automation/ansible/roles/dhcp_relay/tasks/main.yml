@@ -1,0 +1,6 @@
+---
+- name: Configurar cada relay
+  ansible.builtin.include_tasks: relay.yml
+  loop: "{{ dhcp_router_relays[inventory_hostname] }}"
+  loop_control:
+    loop_var: relay

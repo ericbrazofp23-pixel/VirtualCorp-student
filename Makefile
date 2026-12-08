@@ -71,3 +71,10 @@ deploy_equipment: create_templates
 	"$(BASH_DIR)/deploy_equipment.sh"
 	"$(BASH_DIR)/configure_equipment.sh"
 	"$(BASH_DIR)/deploy_proxmox.sh"
+
+.PHONY: deploy_dhcp
+deploy_dhcp:
+	cd infrastructure/terraform/proxmox && terraform init -input=false
+	cd infrastructure/terraform/proxmox && terraform plan -var-file=terraform.local.tfvars
+	cd infrastructure/terraform/proxmox && terraform apply -auto-approve -var-file=terraform.local.tfvars
+	cd automation/ansible && ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook -i inventories/dhcp.yml -i inventories/dhcp_routers.yml playbooks/configure_dhcp_dns.yml

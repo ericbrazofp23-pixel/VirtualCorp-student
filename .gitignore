@@ -209,3 +209,13 @@ venv/
 .venv/
 
 /artifacts/vpn/
+
+# Terraform
+**/.terraform/
+**/terraform.tfstate
+**/terraform.tfstate.*
+**/terraform.tfvars
+**/*.auto.tfvars
+**/terraform.local.tfvars
+**/*.tfplan
+**/crash.log

@@ -1,0 +1,29 @@
+---
+kea_reservations:
+  "10.5.0.128/26":
+    - hostname: "dbsrv"
+      ip-address: "10.5.0.134"
+      hw-address: "08:00:27:d7:0c:85"
+    - hostname: "infosrv"
+      ip-address: "10.5.0.135"
+      hw-address: "08:00:27:03:2d:1c"
+  "10.5.0.192/27":
+    - hostname: "websrv"
+      ip-address: "10.5.0.197"
+      hw-address: "08:00:27:ac:46:ab"
+  "10.5.0.0/25":
+    - hostname: "printer0"
+      ip-address: "10.5.0.65"
+      hw-address: "08:00:27:7e:0f:bd"
+  "10.5.1.0/24":
+    - hostname: "printer1"
+      ip-address: "10.5.1.65"
+      hw-address: "08:00:27:a5:55:2b"
+  "10.5.2.0/24":
+    - hostname: "printer2"
+      ip-address: "10.5.2.65"
+      hw-address: "08:00:27:fa:cc:5f"
+  "10.5.3.0/25":
+    - hostname: "printer3"
+      ip-address: "10.5.3.65"
+      hw-address: "08:00:27:d8:6c:81"

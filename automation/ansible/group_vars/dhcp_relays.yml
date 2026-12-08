@@ -1,0 +1,14 @@
+dhcp_server: 10.5.0.136
+
+dhcp_router_relays:
+  mikrotik0:
+    - { name: vcorp-dmz, interface: ether3, address: 10.5.0.193 }
+    - { name: vcorp-privada, interface: ether4, address: 10.5.0.129 }
+  mikrotik1:
+    - { name: vcorp-planta00, interface: ether4, address: 10.5.0.1 }
+  mikrotik2:
+    - { name: vcorp-planta01, interface: ether4, address: 10.5.1.1 }
+    - { name: vcorp-planta02, interface: ether5, address: 10.5.2.1 }
+  mikrotik3:
+    - { name: vcorp-planta03, interface: ether3, address: 10.5.3.1 }
+    - { name: vcorp-direccio, interface: ether5, address: 10.5.3.129 }
