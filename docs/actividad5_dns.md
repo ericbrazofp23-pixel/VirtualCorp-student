@@ -144,3 +144,16 @@ Resultado: REFUSED
 
 BIND9 ha rechazado la recursion desde una IP no autorizada.
 Las direcciones y rutas temporales se han eliminado al finalizar.
+
+## 9. Pruebas de DNS desde los routers
+
+Se han realizado consultas al servidor DNS 10.5.0.137
+desde MikroTik0, MikroTik1 y MikroTik3.
+
+Consulta: websrv.ericbrazofp23.com
+Resultado en los tres routers: 10.5.0.197
+
+Las tres consultas han funcionado correctamente.
+
+Quedan pendientes las pruebas desde clientes de todos
+los segmentos y la comprobacion desde MikroTik2.
