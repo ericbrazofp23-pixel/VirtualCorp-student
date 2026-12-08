@@ -177,3 +177,18 @@ Kea ha confirmado mediante DHCPACK la asignacion de:
 Las pruebas DNS pendientes no deben interpretarse como fallos
 del servidor BIND9: no se pudo ejecutar la consulta en esos
 clientes por problemas de acceso SSH.
+
+## 11. Validacion final desde clientes
+
+Se han completado las comprobaciones pendientes utilizando
+las consolas de VirtualBox.
+
+- printer1 (planta 1): DNS 10.5.0.137 y resolucion de
+  websrv.ericbrazofp23.com a 10.5.0.197 correctas.
+- printer2 (planta 2): DNS 10.5.0.137 y resolucion de
+  websrv.ericbrazofp23.com a 10.5.0.197 correctas.
+- direccio1 (direccion): DNS 10.5.0.137 y resolucion de
+  websrv.ericbrazofp23.com a 10.5.0.197 correctas.
+
+Estas pruebas completan las verificaciones que anteriormente
+habian quedado pendientes por problemas de acceso SSH.
