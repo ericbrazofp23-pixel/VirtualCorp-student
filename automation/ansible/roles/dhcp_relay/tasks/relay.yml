@@ -22,4 +22,4 @@
       ('interface=' ~ relay.interface) not in actual.stdout[0]
       or ('dhcp-server=' ~ dhcp_server) not in actual.stdout[0]
       or ('local-address=' ~ relay.address) not in actual.stdout[0]
-      or 'disabled=no' not in actual.stdout[0]
+      or (actual.stdout[0] is search('(?m)^\s*\d+\s+X\s'))
