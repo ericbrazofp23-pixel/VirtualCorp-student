@@ -157,3 +157,23 @@ Las tres consultas han funcionado correctamente.
 
 Quedan pendientes las pruebas desde clientes de todos
 los segmentos y la comprobacion desde MikroTik2.
+
+## 10. Pruebas desde clientes
+
+Resultados de resolución de websrv.ericbrazofp23.com:
+
+- printer0 (planta 0): correcto, 10.5.0.197.
+- printer3 (planta 3): correcto, 10.5.0.197.
+- printer1 (planta 1): no verificado por timeout SSH.
+- printer2 (planta 2): no verificado por timeout SSH.
+- direccio1 (direccion): no verificado por timeout SSH.
+
+Kea ha confirmado mediante DHCPACK la asignacion de:
+- printer1: 10.5.1.65
+- printer2: 10.5.2.65
+- printer3: 10.5.3.65
+- direccio1: 10.5.3.150
+
+Las pruebas DNS pendientes no deben interpretarse como fallos
+del servidor BIND9: no se pudo ejecutar la consulta en esos
+clientes por problemas de acceso SSH.
