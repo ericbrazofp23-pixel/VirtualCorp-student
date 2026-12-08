@@ -1,0 +1,23 @@
+acl vcorp_clients {
+    localhost;
+    10.5.0.0/16;
+    10.5.10.0/24;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    listen-on port 53 { 127.0.0.1; 10.5.0.137; };
+    listen-on-v6 { none; };
+
+    recursion yes;
+    allow-query { vcorp_clients; };
+    allow-recursion { vcorp_clients; };
+    allow-query-cache { vcorp_clients; };
+
+    forwarders { 8.8.8.8; };
+    forward only;
+
+    allow-transfer { none; };
+    dnssec-validation auto;
+};

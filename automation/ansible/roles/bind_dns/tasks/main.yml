@@ -1,0 +1,59 @@
+---
+- name: Instalar BIND9 y herramientas DNS
+  ansible.builtin.apt:
+    name:
+      - bind9
+      - bind9-utils
+      - dnsutils
+    state: present
+    update_cache: true
+    cache_valid_time: 86400
+
+- name: Crear directorio de zonas
+  ansible.builtin.file:
+    path: /etc/bind/zones
+    state: directory
+    owner: root
+    group: bind
+    mode: '0755'
+
+- name: Instalar las seis zonas DNS validadas
+  ansible.builtin.copy:
+    src: "db.{{ item }}"
+    dest: "/etc/bind/zones/db.{{ item }}"
+    owner: root
+    group: bind
+    mode: '0644'
+    validate: "/usr/bin/named-checkzone {{ item }} %s"
+  loop:
+    - ericbrazofp23.com
+    - ericbrazofp23.lan
+    - planta00.ericbrazofp23.lan
+    - planta01.ericbrazofp23.lan
+    - planta02.ericbrazofp23.lan
+    - planta03.ericbrazofp23.lan
+  notify: Aplicar cambios BIND9
+
+- name: Configurar opciones globales
+  ansible.builtin.copy:
+    src: named.conf.options
+    dest: /etc/bind/named.conf.options
+    owner: root
+    group: bind
+    mode: '0644'
+  notify: Aplicar cambios BIND9
+
+- name: Declarar zonas DNS
+  ansible.builtin.copy:
+    src: named.conf.local
+    dest: /etc/bind/named.conf.local
+    owner: root
+    group: bind
+    mode: '0644'
+  notify: Aplicar cambios BIND9
+
+- name: Mantener BIND9 habilitado
+  ansible.builtin.systemd:
+    name: named
+    enabled: true
+    state: started

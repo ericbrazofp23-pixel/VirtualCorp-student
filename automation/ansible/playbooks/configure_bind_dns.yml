@@ -1,0 +1,6 @@
+---
+- name: Configurar DNS central de VirtualCorp
+  hosts: bind_dns
+  become: true
+  roles:
+    - bind_dns

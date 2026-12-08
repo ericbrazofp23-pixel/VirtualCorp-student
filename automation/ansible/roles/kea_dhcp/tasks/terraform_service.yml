@@ -1,0 +1,43 @@
+---
+- name: Obtener datos del servicio Terraform
+  ansible.builtin.set_fact:
+    service_data: "{{ hostvars[terraform_hostname] }}"
+    service_ip_matches: >-
+      {{ terraform_service_ip_assignments |
+         selectattr('hostname', 'equalto', terraform_hostname) | list }}
+
+- name: Validar datos del servicio
+  ansible.builtin.assert:
+    that:
+      - service_data.vcorp_mac_address is defined
+      - service_data.vcorp_mac_address | length > 0
+      - service_data.vcorp_network is defined
+      - service_data.vcorp_network in terraform_network_subnets
+      - service_data.vcorp_ipv4_cidr is defined or service_ip_matches | length == 1
+      - service_data.vcorp_ipv4_cidr is not defined or service_ip_matches | length == 0
+
+- name: Resolver IP del servicio
+  ansible.builtin.set_fact:
+    service_ip: >-
+      {% if service_data.vcorp_ipv4_cidr is defined %}
+      {{ service_data.vcorp_ipv4_cidr.split('/')[0] }}
+      {% else %}
+      {{ service_ip_matches[0].ip_address }}
+      {% endif %}
+    service_subnet: "{{ terraform_network_subnets[service_data.vcorp_network] }}"
+
+- name: Incorporar reserva del servicio
+  ansible.builtin.set_fact:
+    kea_effective_reservations: >-
+      {{
+        kea_effective_reservations | combine({
+          service_subnet:
+            (kea_effective_reservations.get(service_subnet, []) |
+             rejectattr('hostname', 'equalto', terraform_hostname) | list)
+            + [{
+              'hostname': terraform_hostname,
+              'ip-address': service_ip | trim,
+              'hw-address': service_data.vcorp_mac_address
+            }]
+        })
+      }}

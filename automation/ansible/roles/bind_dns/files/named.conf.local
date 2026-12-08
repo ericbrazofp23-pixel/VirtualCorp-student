@@ -1,0 +1,29 @@
+zone "ericbrazofp23.com" {
+    type primary;
+    file "/etc/bind/zones/db.ericbrazofp23.com";
+};
+
+zone "ericbrazofp23.lan" {
+    type primary;
+    file "/etc/bind/zones/db.ericbrazofp23.lan";
+};
+
+zone "planta00.ericbrazofp23.lan" {
+    type primary;
+    file "/etc/bind/zones/db.planta00.ericbrazofp23.lan";
+};
+
+zone "planta01.ericbrazofp23.lan" {
+    type primary;
+    file "/etc/bind/zones/db.planta01.ericbrazofp23.lan";
+};
+
+zone "planta02.ericbrazofp23.lan" {
+    type primary;
+    file "/etc/bind/zones/db.planta02.ericbrazofp23.lan";
+};
+
+zone "planta03.ericbrazofp23.lan" {
+    type primary;
+    file "/etc/bind/zones/db.planta03.ericbrazofp23.lan";
+};

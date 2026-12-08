@@ -19,7 +19,7 @@
         "pools": [
           {"pool": "{{ net.pool }}"}
         ],
-        "reservations": {{ (kea_reservations | default({})).get(net.subnet, []) | to_json }},
+        "reservations": {{ (kea_effective_reservations | default({})).get(net.subnet, []) | to_json }},
         "option-data": [
           {"name": "routers", "data": "{{ net.gateway }}"},
           {"name": "domain-name-servers", "data": "{{ kea_dns }}"},

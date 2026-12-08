@@ -78,3 +78,11 @@ deploy_dhcp:
 	cd infrastructure/terraform/proxmox && terraform plan -var-file=terraform.local.tfvars
 	cd infrastructure/terraform/proxmox && terraform apply -auto-approve -var-file=terraform.local.tfvars
 	cd automation/ansible && ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook -i inventories/dhcp.yml -i inventories/dhcp_routers.yml playbooks/configure_dhcp_dns.yml
+
+.PHONY: deploy_dns
+deploy_dns:
+	cd infrastructure/terraform/proxmox && terraform init -input=false
+	cd infrastructure/terraform/proxmox && terraform plan -var-file=terraform.local.tfvars
+	cd infrastructure/terraform/proxmox && terraform apply -auto-approve -var-file=terraform.local.tfvars
+	cd automation/ansible && ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook -i inventories/dhcp.yml -i inventories/proxmox_lxc.yml -l dhcp01 playbooks/configure_dhcp_dns.yml
+	cd automation/ansible && ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook -i inventories/dhcp.yml -i inventories/proxmox_lxc.yml playbooks/configure_bind_dns.yml

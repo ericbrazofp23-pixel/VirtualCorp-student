@@ -1,0 +1,7 @@
+---
+terraform_service_ip_assignments:
+  - hostname: dns01
+    ip_address: 10.5.0.137
+
+terraform_network_subnets:
+  privada: 10.5.0.128/26

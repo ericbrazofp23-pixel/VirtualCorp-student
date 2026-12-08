@@ -1,4 +1,14 @@
 ---
+- name: Preparar reservas DHCP
+  ansible.builtin.set_fact:
+    kea_effective_reservations: "{{ kea_reservations | default({}) }}"
+
+- name: Incorporar servicios de Terraform
+  ansible.builtin.include_tasks: terraform_service.yml
+  loop: "{{ groups.get('terraform_services', []) }}"
+  loop_control:
+    loop_var: terraform_hostname
+
 - name: Instalar Kea DHCP
   ansible.builtin.apt:
     name: kea-dhcp4-server

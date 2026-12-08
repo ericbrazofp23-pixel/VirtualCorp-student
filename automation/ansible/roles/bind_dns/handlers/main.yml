@@ -1,0 +1,11 @@
+---
+- name: Validar configuracion completa
+  ansible.builtin.command: named-checkconf -z
+  changed_when: false
+  listen: Aplicar cambios BIND9
+
+- name: Recargar BIND9
+  ansible.builtin.systemd:
+    name: named
+    state: reloaded
+  listen: Aplicar cambios BIND9

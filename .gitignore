@@ -219,3 +219,4 @@ venv/
 **/terraform.local.tfvars
 **/*.tfplan
 **/crash.log
+automation/ansible/inventories/proxmox_lxc.yml

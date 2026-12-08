@@ -1,0 +1,17 @@
+$TTL 3600
+@ IN SOA dns01.ericbrazofp23.lan. admin.ericbrazofp23.lan. (
+    2026120801 3600 900 604800 3600 )
+@ IN NS dns01.ericbrazofp23.lan.
+dns01 IN A 10.5.0.137
+dhcp01 IN A 10.5.0.136
+dbsrv IN A 10.5.0.134
+infosrv IN A 10.5.0.135
+websrv IN A 10.5.0.197
+printer0 IN A 10.5.0.65
+printer1 IN A 10.5.1.65
+printer2 IN A 10.5.2.65
+printer3 IN A 10.5.3.65
+planta00 IN NS dns01.ericbrazofp23.lan.
+planta01 IN NS dns01.ericbrazofp23.lan.
+planta02 IN NS dns01.ericbrazofp23.lan.
+planta03 IN NS dns01.ericbrazofp23.lan.
