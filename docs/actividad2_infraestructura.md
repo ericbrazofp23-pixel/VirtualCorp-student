@@ -8,8 +8,6 @@ la delegación 05 utilizando VirtualBox y Proxmox.
 Utilicé Debian 13 para las máquinas y creé plantillas
 para generar clones enlazados.
 
-Los clones enlazados comparten el disco base de la
-plantilla y solo guardan sus propios cambios.
 
 ## Comandos de VirtualBox
 
